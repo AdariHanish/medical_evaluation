@@ -1,0 +1,31 @@
+How to Execute the Medicine Extraction System
+
+Step 1: Install System Requirements (Crucial!)
+Before you run the Python code, you need to install a few things on your Windows machine so the AI and PDF tools don't crash:
+
+Microsoft Visual C++ Redistributable: You need this to prevent PyTorch from crashing with a WinError 126. 
+  Download link: https://aka.ms/vs/17/release/vc_redist.x64.exe
+  (Make sure to restart your PC after installing this!)
+
+Poppler: This is needed to convert PDF prescriptions into images so our OCR can read them.
+  Download link: https://github.com/oschwartz10612/poppler-windows/releases
+  (Extract the folder to your C: drive and add the "bin" folder to your Windows PATH variables).
+
+Tesseract OCR: I used this as a backup OCR engine just in case the primary one struggles with a specific image.
+  Download link: https://github.com/UB-Mannheim/tesseract/wiki
+  (Install it and add the installation folder to your Windows PATH).
+
+Step 2: Setup the Python Environment
+Open a terminal in the project folder and run these commands to set up the environment:
+1. python -m venv venv
+2. .\venv\Scripts\Activate.ps1
+3. pip install -r requirements.txt
+
+Step 3: Run the Application
+With your virtual environment active, start the server by typing:
+uvicorn main:app --host 0.0.0.0 --port 8000 --reload
+
+Once it finishes loading (you'll see a big "APPLICATION FULLY LOADED AND READY!" message), just open your browser and go to:
+http://localhost:8000/docs or http://localhost:8000/redoc
+
+That's it! You can now upload images, PDFs, or text directly through that dashboard to test the extraction.

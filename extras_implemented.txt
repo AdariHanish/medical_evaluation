@@ -1,0 +1,18 @@
+Extra Features Beyond the Hackathon Requirements
+
+While building this system, I made sure to hit all the core requirements from the problem statement, but I also added a few extra things that I thought would make the project stand out and be much more useful in a real-world scenario. Here's what I added and why:
+
+1. Base64 Image Support Endpoint
+I have implemented an extra API endpoint specifically for Base64 encoded images. I did this because if someone wants to integrate our backend with a mobile app (like iOS or Android), sending images as Base64 strings is often much easier and more standard than dealing with raw multipart file uploads.
+
+2. Multi-Page PDF Handling
+The problem statement just asked for "PDF" support. Instead of just reading the first page, I built a loop that iterates through every single page of a multi-page prescription PDF, extracts text from all of them, and combines the results. This is super useful because real hospital prescriptions often span 2 or 3 pages and I wanted to make sure we didn't miss anything.
+
+3. Background Database Auto-Refresh
+The instructions mentioned that embeddings must stay aligned when the database updates. Instead of making the user manually trigger a refresh, I built a background "Watcher" thread. If you manually open `medicine_database.json`, add a new drug, and save the file, my watcher detects the file change and automatically rebuilds the vector search index in the background. It's really useful because you don't have to restart the whole server just to update the medicine list.
+
+4. Advanced 4-Way Fuzzy Matching
+Instead of using a basic Levenshtein distance for spelling mistakes, I have implemented a composite fuzzy matcher using the RapidFuzz library. It runs 4 different algorithms (like Token Sort and Token Set) and averages them. I added this because doctors often scramble the order of words (e.g., writing "500 Paracetamol" instead of "Paracetamol 500"), and standard fuzzy matching completely fails at that.
+
+5. Image Denoising and Deskewing Pipeline
+Before handing the image to the OCR, I added an OpenCV preprocessing pipeline that automatically removes shadows (CLAHE), fixes slanted/tilted images (deskewing), and applies adaptive thresholding. I implemented this because phone pictures of prescriptions are notoriously bad, and cleaning the image first drastically improves the OCR accuracy.
